@@ -1,0 +1,236 @@
+/* ===== ANIME AI THEME ===== */
+
+body{
+ background:
+ radial-gradient(circle at top,#1b1f3a,#0b0e1a 70%);
+ font-family:'Segoe UI';
+ color:white;
+ margin:0;
+}
+
+/* MAIN CARD */
+.app{
+ max-width:900px;
+ margin:20px auto;
+ padding:18px;
+
+ background:rgba(10,12,26,.88);
+ backdrop-filter:blur(14px);
+
+ border-radius:22px;
+ border:1px solid rgba(150,100,255,.25);
+
+ box-shadow:
+ 0 0 40px rgba(120,80,255,.18),
+ inset 0 0 25px rgba(0,0,0,.7);
+}
+
+/* TITLE */
+h2{
+ text-align:center;
+ letter-spacing:4px;
+ text-shadow:0 0 14px #a066ff;
+}
+
+/* MODE SWITCH */
+.mode{
+ padding:8px 16px;
+ border-radius:30px;
+
+ background:#11142a;
+ border:1px solid #6f4bff;
+
+ color:#ccc;
+ transition:.3s;
+}
+
+.mode.active{
+ background:linear-gradient(120deg,#8b5cff,#3d2aff);
+ box-shadow:0 0 18px #8b5cff;
+ color:white;
+}
+
+/* CHAT SCREEN */
+#chat{
+ height:420px;
+ overflow:auto;
+
+ background:#070918;
+ border-radius:16px;
+
+ border:1px solid rgba(120,80,255,.3);
+
+ box-shadow:
+ inset 0 0 20px rgba(0,0,0,.8),
+ 0 0 20px rgba(120,80,255,.08);
+}
+
+/* MESSAGES */
+.you{
+ background:linear-gradient(120deg,#7b4dff,#3d2aff);
+ margin:6px;
+ padding:10px;
+
+ border-radius:12px;
+ animation:pop .3s ease;
+}
+
+.mitra{
+ background:#10142a;
+ margin:6px;
+ padding:10px;
+
+ border-radius:12px;
+ border:1px solid rgba(120,80,255,.2);
+
+ animation:pop .3s ease;
+}
+
+@keyframes pop{
+ from{transform:scale(.96); opacity:0}
+ to{transform:none; opacity:1}
+}
+
+/* INPUT BAR */
+input{
+ background:#080a18;
+ border:1px solid #6f4bff;
+ border-radius:30px;
+
+ color:white;
+ padding:12px;
+}
+
+input:focus{
+ box-shadow:0 0 16px #8b5cff;
+}
+
+/* BUTTONS */
+button{
+ background:#11142a;
+ border:1px solid #6f4bff;
+ border-radius:30px;
+
+ color:white;
+ transition:.3s;
+}
+
+button:hover{
+ background:linear-gradient(120deg,#8b5cff,#3d2aff);
+ box-shadow:0 0 16px #8b5cff;
+}
+
+/* MIC ANIMATION */
+#micBtn.listening{
+ background:#ff2a6d !important;
+ box-shadow:0 0 18px #ff2a6d;
+}
+
+/* NEW CHAT */
+.new{
+ background:#0e1122;
+ border:1px solid #6f4bff;
+}
+
+.new:hover{
+ box-shadow:0 0 18px #8b5cff;
+}
+
+/* SCROLLBAR */
+#chat::-webkit-scrollbar{
+ width:6px;
+}
+
+#chat::-webkit-scrollbar-thumb{
+ background:#8b5cff;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+ #chat{height:320px}
+ .sidebar{display:none}
+}.you::before{
+ content:"😼";
+ margin-right:6px;
+}
+
+.mitra::before{
+ content:"🤖";
+ margin-right:6px;
+}
+
+/* Bubble glow */
+.you, .mitra{
+ animation: pop .3s ease;
+}
+
+@keyframes pop{
+ from{ transform:scale(.9); opacity:.4 }
+ to{ transform:scale(1); opacity:1 }
+}#matrix{
+ position:fixed;
+ left:0; top:0;
+ z-index:-1;
+ opacity:.18;
+}#freq{
+ display:flex;
+ gap:4px;
+ margin-top:6px;
+}
+
+#freq span{
+ width:6px;
+ height:8px;
+ background:cyan;
+ animation: beat .8s infinite;
+}
+
+#freq span:nth-child(2){animation-delay:.1s}
+#freq span:nth-child(3){animation-delay:.2s}
+#freq span:nth-child(4){animation-delay:.3s}
+#freq span:nth-child(5){animation-delay:.4s}
+
+@keyframes beat{
+ 0%{height:6px}
+ 50%{height:20px; background:#ff00ff}
+ 100%{height:6px}
+}body{
+ background:#f0f3ff;
+ color:#0a1020;
+ font-family:'Segoe UI';
+}
+
+#chat{
+ background:white;
+ border:2px solid #9fa8ff;
+ box-shadow:0 0 25px rgba(100,120,255,.3);
+}
+
+.you{
+ background:#7a8bff;
+ color:white;
+}
+
+.mitra{
+ background:#e8ecff;
+ color:#111;
+}
+
+/* Anime neon */
+h2{
+ letter-spacing:3px;
+ text-shadow:
+ 0 0 10px #7a8bff,
+ 0 0 20px #a0aaff;
+}@media(max-width:700px){
+
+  .app{
+    width: 98%;
+    margin: 10px auto;
+  }
+
+  .sidebar{
+    display: none;   /* phone me side hide */
+  }
+
+}

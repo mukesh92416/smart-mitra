@@ -1,0 +1,6 @@
+{
+  "name": "AI Assistant",
+  "short_name": "AI",
+  "start_url": "/",
+  "display": "standalone"
+}

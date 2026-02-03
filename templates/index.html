@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Mitra</title>
+<div class="themeBox">
+   <select id="theme" onchange="setTheme(this.value)">
+      <option value="anime">Anime Cyber</option>
+      <option value="jarvis">Jarvis Blue</option>
+      <option value="light">Light</option>
+   </select>
+</div>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+   
+<canvas id="matrix"></canvas>
+<div class="layout">
+
+<div class="chat-area">
+
+<h2>SMART MITRA</h2>
+
+<div class="toggle">
+ <button id="localBtn" class="mode active" onclick="setMode('local')">
+   🤖 Local AI
+ </button>
+
+ <button id="wikiBtn" class="mode" onclick="setMode('wiki')">
+   📚 Wikipedia
+ </button>
+</div>
+
+<div id="chat"></div>
+
+<div id="typing" class="typing" style="display:none">
+   Mitra is typing...
+</div>
+
+<div class="bottom">
+
+   <input id="msg" placeholder="Ask anything..." onkeydown="enterSend(event)">
+
+   <button onclick="send()">Send</button>
+
+   <!-- MIC BUTTON -->
+   <button id="micBtn" onclick="toggleVoice()" title="Speak">
+      🎤
+   </button>
+   <div id="freq">
+  <span></span><span></span><span></span>
+  <span></span><span></span>
+</div>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+ <button class="new" onclick="newChat()">+ New Chat</button>
+
+ <div id="history"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+let MODE = "local";
+
+// Load from browser storage
+let chats = JSON.parse(localStorage.getItem("mitra_chats") || "{}");
+
+if(Object.keys(chats).length === 0){
+   chats["chat1"] = [];
+}
+
+let current = localStorage.getItem("mitra_current") || "chat1";
+
+
+function save(){
+ localStorage.setItem("mitra_chats", JSON.stringify(chats));
+ localStorage.setItem("mitra_current", current);
+}
+
+
+function setMode(m){
+ MODE = m;
+
+ localBtn.classList.remove("active");
+ wikiBtn.classList.remove("active");
+
+ if(m=="local") localBtn.classList.add("active");
+ if(m=="wiki") wikiBtn.classList.add("active");
+}
+
+
+function enterSend(e){
+ if(e.key === "Enter"){
+   send();
+ }
+}
+
+
+function formatCode(text){
+
+ return text.replace(/```([\s\S]*?)```/g,
+ (m, code)=>{
+   return `
+   <div class="code">
+     <button onclick="copyCode(this)">Copy</button>
+     <pre>${code}</pre>
+   </div>`;
+ });
+}
+
+
+function copyCode(btn){
+ let t = btn.parentElement.querySelector("pre").innerText;
+ navigator.clipboard.writeText(t);
+
+ btn.innerText="Copied!";
+ setTimeout(()=>btn.innerText="Copy",1500);
+}
+
+
+function render(){
+
+ chat.innerHTML = "";
+
+ chats[current].forEach(c=>{
+
+   let text = formatCode(c.text);
+
+   chat.innerHTML +=
+   `<div class='${c.who} fade'>${text}</div>`;
+ });
+
+ renderHistory();
+
+ chat.scrollTop = chat.scrollHeight;
+}
+
+
+function renderHistory(){
+
+ history.innerHTML = "";
+
+ Object.keys(chats).forEach(id=>{
+
+   let preview = chats[id].length
+     ? chats[id][ chats[id].length-1 ].text.slice(0,25)
+     : "Empty chat";
+
+   history.innerHTML += `
+   <div class="his"
+        onclick="switchChat('${id}')">
+
+      <b>${id}</b><br>
+      <small>${preview}...</small>
+
+   </div>`;
+ });
+}
+
+
+function newChat(){
+
+ let id = "chat" + (Object.keys(chats).length + 1);
+
+ chats[id] = [];
+ current = id;
+
+ save();
+ render();
+}
+
+
+function switchChat(id){
+ current = id;
+ save();
+ render();
+}
+
+
+async function send(){
+
+ let m = msg.value;
+ if(!m) return;
+
+ chats[current].push({who:"you", text:m});
+
+ render();
+
+ typing.style.display="block";
+
+ let r = await fetch("/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({msg:m, mode:MODE})
+ });
+
+ let data = await r.json();
+
+ typing.style.display="none";
+
+ chats[current].push({who:"mitra", text:data.reply});
+
+ save();
+ render();
+
+ msg.value="";
+}
+
+
+// FIRST LOAD
+render();
+// ===== SAFE VOICE TOGGLE SYSTEM =====
+
+let recognition = null;
+let isListening = false;
+
+function toggleVoice(){
+
+  // IF ALREADY LISTENING → STOP
+  if(isListening){
+    recognition.stop();
+    isListening = false;
+    document.getElementById("micBtn").innerText = "🎤";
+    return;
+  }
+
+  try{
+
+    // Create new instance every time
+    recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+
+    recognition.onstart = function(){
+      isListening = true;
+      document.getElementById("micBtn").innerText = "⏹";
+    };
+
+    recognition.onresult = function(event){
+
+      let spoken = event.results[0][0].transcript;
+
+      document.getElementById("msg").value = spoken;
+
+      // Auto send message
+      send();
+    };
+
+    recognition.onend = function(){
+      isListening = false;
+      document.getElementById("micBtn").innerText = "🎤";
+    };
+
+    recognition.onerror = function(e){
+      isListening = false;
+      document.getElementById("micBtn").innerText = "🎤";
+      alert("Mic permission denied or not supported");
+    };
+
+    recognition.start();
+
+  }catch(err){
+    alert("Browser does not support speech recognition");
+  }
+
+}
+</script>
+
+</body>
+</html>
